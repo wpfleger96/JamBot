@@ -27,5 +27,5 @@ class Venue(BaseModel):
     state: str
     country: str
     zip: str
-    capacity: int
+    capacity: int | None
     slug: str
