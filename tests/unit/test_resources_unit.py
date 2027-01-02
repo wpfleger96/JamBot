@@ -122,10 +122,17 @@ async def test_query_resources_builds_path(mock_setlists):
 @pytest.mark.resources
 async def test_list_venues_keeps_unknown_and_known_capacities():
     base = {
-        "venuename": "Example Venue", "city": "Example", "state": "IL",
-        "country": "USA", "zip": "60000", "slug": "example-venue",
+        "venuename": "Example Venue",
+        "city": "Example",
+        "state": "IL",
+        "country": "USA",
+        "zip": "60000",
+        "slug": "example-venue",
     }
-    data = [dict(base, venue_id=1, capacity=None), dict(base, venue_id=2, capacity=1200)]
+    data = [
+        dict(base, venue_id=1, capacity=None),
+        dict(base, venue_id=2, capacity=1200),
+    ]
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/api/v2/venues.json"
